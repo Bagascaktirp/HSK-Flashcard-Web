@@ -1,0 +1,65 @@
+/* Keep layout self-contained with system CJK fallbacks so offline rendering does not depend on external fonts. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #182026;
+  --muted: #5b6770;
+  --accent: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.app {
+  width: min(560px, 92vw);
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  min-height: 240px;
+  padding: 28px;
+  border: 1px solid #d5dce2;
+  border-radius: 16px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.hanzi {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+
+.back {
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+/* Ensure card children stack predictably even inside button elements across browsers. */
+.card > span,
+.card > strong {
+  display: block;
+  text-align: center;
+}
