@@ -1,4 +1,4 @@
-/* Keep layout self-contained with system CJK fallbacks so offline rendering does not depend on external fonts. */
+/* Keep styling self-contained with system CJK fallbacks so offline rendering stays intact without CDNs. */
 :root {
   --bg: #eef2f6;
   --surface: #ffffff;
@@ -37,6 +37,11 @@ body {
   align-items: center;
 }
 
+.toolbar h1 {
+  margin: 0 auto 0 0;
+  font-size: 1.5rem;
+}
+
 select,
 button {
   font: inherit;
@@ -53,14 +58,20 @@ button {
   cursor: pointer;
 }
 
-.toolbar button:hover,
-.actions button:hover {
+.toolbar button:hover:not(:disabled),
+.actions button:hover:not(:disabled),
+.toolbar select:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .stage {
-  /* Put perspective on the wrapper so the rotating child renders depth instead of flat shearing. */
+  /* Place perspective on the outer wrapper so the rotating child renders depth instead of flat shearing. */
   perspective: 1100px;
 }
 
@@ -89,7 +100,7 @@ button {
   place-items: center;
   align-content: center;
   gap: 10px;
-  /* Hide mirrored reverse text so only the active side is legible during and after flipping. */
+  /* Hide mirrored reverse text so only the active side is readable during and after flipping. */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
@@ -97,15 +108,58 @@ button {
 
 .card-front {
   background: linear-gradient(160deg, #ffffff, #f0fdfa);
-  border: 1.5px solid #99f6e4;
+  border: 2px solid #99f6e4;
   color: var(--text);
 }
 
 .card-back {
   background: linear-gradient(155deg, #134e4a, #0f172a);
-  border: 1.5px solid #115e59;
+  border: 2px solid #115e59;
   color: #f8fafc;
   transform: rotateY(180deg);
+}
+
+/* Color-code each HSK level so difficulty is recognizable before flipping. */
+.card-scene[data-level="1"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #ecfdf5);
+  border-color: #34d399;
+}
+.card-scene[data-level="1"] .card-back {
+  background: linear-gradient(155deg, #065f46, #0f172a);
+  border-color: #059669;
+}
+
+.card-scene[data-level="2"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #eff6ff);
+  border-color: #60a5fa;
+}
+.card-scene[data-level="2"] .card-back {
+  background: linear-gradient(155deg, #1e40af, #0f172a);
+  border-color: #2563eb;
+}
+
+.card-scene[data-level="3"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #fffbeb);
+  border-color: #fbbf24;
+}
+.card-scene[data-level="3"] .card-back {
+  background: linear-gradient(155deg, #92400e, #0f172a);
+  border-color: #d97706;
+}
+
+.card-scene[data-level="4"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #fdf2f8);
+  border-color: #f472b6;
+}
+.card-scene[data-level="4"] .card-back {
+  background: linear-gradient(155deg, #9d174d, #0f172a);
+  border-color: #db2777;
+}
+
+/* Prevent inactive faces from intercepting clicks after 3D rotation. */
+.card-scene:not(.is-flipped) .card-back,
+.card-scene.is-flipped .card-front {
+  pointer-events: none;
 }
 
 .meta,
@@ -140,55 +194,11 @@ button {
 }
 
 .card-scene.is-mastered .card-front {
-  border-color: var(--accent);
-  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25), 0 14px 30px rgba(15, 23, 42, 0.16);
 }
 
 .progress {
   margin-left: auto;
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-/* Color-code each HSK tier so learners recognize difficulty at a glance before flipping. */
-.card-scene[data-level="1"] .card-front {
-  background: linear-gradient(160deg, #ffffff, #ecfdf5);
-  border-color: #6ee7b7;
-}
-.card-scene[data-level="1"] .card-back {
-  background: linear-gradient(155deg, #065f46, #0f172a);
-  border-color: #047857;
-}
-
-.card-scene[data-level="2"] .card-front {
-  background: linear-gradient(160deg, #ffffff, #eff6ff);
-  border-color: #93c5fd;
-}
-.card-scene[data-level="2"] .card-back {
-  background: linear-gradient(155deg, #1e40af, #0f172a);
-  border-color: #1d4ed8;
-}
-
-.card-scene[data-level="3"] .card-front {
-  background: linear-gradient(160deg, #ffffff, #fffbeb);
-  border-color: #fcd34d;
-}
-.card-scene[data-level="3"] .card-back {
-  background: linear-gradient(155deg, #92400e, #0f172a);
-  border-color: #b45309;
-}
-
-.card-scene[data-level="4"] .card-front {
-  background: linear-gradient(160deg, #ffffff, #fdf2f8);
-  border-color: #f9a8d4;
-}
-.card-scene[data-level="4"] .card-back {
-  background: linear-gradient(155deg, #9d174d, #0f172a);
-  border-color: #be185d;
-}
-
-/* Prevent non-visible faces from intercepting pointer events during or after 3D rotation. */
-.card-scene:not(.is-flipped) .card-back,
-.card-scene.is-flipped .card-front {
-  pointer-events: none;
 }
