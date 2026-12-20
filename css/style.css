@@ -149,3 +149,46 @@ button {
   color: var(--muted);
   font-size: 0.92rem;
 }
+
+/* Color-code each HSK tier so learners recognize difficulty at a glance before flipping. */
+.card-scene[data-level="1"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #ecfdf5);
+  border-color: #6ee7b7;
+}
+.card-scene[data-level="1"] .card-back {
+  background: linear-gradient(155deg, #065f46, #0f172a);
+  border-color: #047857;
+}
+
+.card-scene[data-level="2"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #eff6ff);
+  border-color: #93c5fd;
+}
+.card-scene[data-level="2"] .card-back {
+  background: linear-gradient(155deg, #1e40af, #0f172a);
+  border-color: #1d4ed8;
+}
+
+.card-scene[data-level="3"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #fffbeb);
+  border-color: #fcd34d;
+}
+.card-scene[data-level="3"] .card-back {
+  background: linear-gradient(155deg, #92400e, #0f172a);
+  border-color: #b45309;
+}
+
+.card-scene[data-level="4"] .card-front {
+  background: linear-gradient(160deg, #ffffff, #fdf2f8);
+  border-color: #f9a8d4;
+}
+.card-scene[data-level="4"] .card-back {
+  background: linear-gradient(155deg, #9d174d, #0f172a);
+  border-color: #be185d;
+}
+
+/* Prevent non-visible faces from intercepting pointer events during or after 3D rotation. */
+.card-scene:not(.is-flipped) .card-back,
+.card-scene.is-flipped .card-front {
+  pointer-events: none;
+}
