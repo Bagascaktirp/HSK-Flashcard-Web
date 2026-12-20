@@ -1,10 +1,12 @@
 /* Keep layout self-contained with system CJK fallbacks so offline rendering does not depend on external fonts. */
 :root {
-  --bg: #f5f6f8;
+  --bg: #eef2f6;
   --surface: #ffffff;
-  --text: #182026;
-  --muted: #5b6770;
-  --accent: #1d4ed8;
+  --text: #14212b;
+  --muted: #526370;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --border: #cbd5e1;
 }
 
 * {
@@ -16,7 +18,7 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: var(--bg);
+  background: radial-gradient(circle at top, #f8fafc, var(--bg));
   color: var(--text);
   font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
@@ -35,31 +37,115 @@ body {
   align-items: center;
 }
 
-.card {
-  width: 100%;
-  min-height: 240px;
-  padding: 28px;
-  border: 1px solid #d5dce2;
-  border-radius: 16px;
+select,
+button {
+  font: inherit;
+}
+
+.toolbar select,
+.toolbar button,
+.actions button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   background: var(--surface);
-  display: grid;
-  place-items: center;
-  gap: 12px;
+  color: var(--text);
   cursor: pointer;
 }
 
-.hanzi {
-  font-size: clamp(2.5rem, 8vw, 4rem);
+.toolbar button:hover,
+.actions button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.back {
-  font-size: 1.25rem;
+.stage {
+  /* Put perspective on the wrapper so the rotating child renders depth instead of flat shearing. */
+  perspective: 1100px;
+}
+
+.card-scene {
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-scene.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  padding: 28px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  /* Hide mirrored reverse text so only the active side is legible during and after flipping. */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.card-front {
+  background: linear-gradient(160deg, #ffffff, #f0fdfa);
+  border: 1.5px solid #99f6e4;
+  color: var(--text);
+}
+
+.card-back {
+  background: linear-gradient(155deg, #134e4a, #0f172a);
+  border: 1.5px solid #115e59;
+  color: #f8fafc;
+  transform: rotateY(180deg);
+}
+
+.meta,
+.hint {
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
-/* Ensure card children stack predictably even inside button elements across browsers. */
-.card > span,
-.card > strong {
-  display: block;
+.back-label {
+  font-size: 0.85rem;
+  color: #99f6e4;
+}
+
+.hanzi {
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  line-height: 1.2;
+}
+
+.hanzi-sm {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.pinyin {
+  font-size: 1.3rem;
+  color: #5eead4;
+}
+
+.meaning {
+  font-size: 1.2rem;
   text-align: center;
+}
+
+.card-scene.is-mastered .card-front {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.22);
+}
+
+.progress {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
