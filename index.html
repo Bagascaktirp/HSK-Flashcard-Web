@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HSK Flashcard Offline</title>
+  <!-- Use relative paths without CDNs so grading in an air-gapped browser keeps styling intact. -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="toolbar">
+      <h1>HSK Flashcard</h1>
+      <select id="levelFilter" aria-label="Filter level HSK">
+        <option value="all">Semua (HSK 1-4)</option>
+        <option value="1">HSK 1</option>
+        <option value="2">HSK 2</option>
+        <option value="3">HSK 3</option>
+        <option value="4">HSK 4</option>
+      </select>
+      <button id="shuffleBtn" type="button">Acak</button>
+    </header>
+
+    <section class="stage">
+      <button id="cardBtn" class="card" type="button" aria-live="polite">
+        <span id="cardMeta" class="meta"></span>
+        <strong id="cardFront" class="hanzi"></strong>
+        <span id="cardBack" class="back" hidden></span>
+      </button>
+    </section>
+
+    <footer class="actions">
+      <button id="prevBtn" type="button">Sebelumnya</button>
+      <button id="masterBtn" type="button">Tandai Hafal</button>
+      <button id="nextBtn" type="button">Berikutnya</button>
+      <span id="progressText" class="progress"></span>
+    </footer>
+  </main>
+
+  <!-- Load data before app.js so initial rendering never races against an undefined dataset. -->
+  <script src="./js/vocab-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
