@@ -44,22 +44,36 @@
       <button id="nextBtn" type="button">Next</button>
       <span id="progressText" class="progress"></span>
     </footer>
+    <!-- Keep author attribution subtle below the deck controls for academic submission and portfolio context. -->
+    <p class="credit">By Bagas Cakti Rahmandita 尹中伟</p>
+  </main>
   </main>
 
-  <!-- Show an offline notice on every visit so learners know progress stays in browser storage. -->
+  <!-- Show a welcome and local-storage warning on every visit so users know progress is device-bound. -->
   <div id="offlineModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offlineModalTitle">
     <div class="modal-card">
-      <h2 id="offlineModalTitle">Offline Storage Notice</h2>
+      <h2 id="offlineModalTitle">Welcome to HSK Flashcard</h2>
       <p>
-        Your mastered progress is saved locally in this browser (<code>localStorage</code>).
-        Clearing browser data or switching devices/browsers will reset your progress.
+        Quick reminder: this app stores your progress locally in this browser only.
+        It cannot sync across devices, and resetting or clearing your browser data will permanently erase your mastered progress.
       </p>
       <button id="closeModalBtn" type="button">Got it</button>
     </div>
   </div>
-  
+
   <!-- Load data before app.js so initial rendering never races against an undefined dataset. -->
   <script src="./js/vocab-data.js"></script>
   <script src="./js/app.js"></script>
+  <script>
+    // Provide a standalone close fallback so dismissal still works even if app.js hits an unrelated error.
+    document.addEventListener("click", function (event) {
+      var modal = document.getElementById("offlineModal");
+      if (!modal) return;
+      if (event.target.closest("#closeModalBtn") || event.target === modal) {
+        modal.classList.add("is-hidden");
+      }
+    });
+  </script>
 </body>
 </html>
+
