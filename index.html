@@ -1,38 +1,47 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HSK Flashcard Offline</title>
-  <!-- Use relative paths without CDNs so grading in an air-gapped browser keeps styling intact. -->
+  <!-- Use relative paths without CDNs so grading in an offline browser keeps styling intact. -->
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
   <main class="app">
     <header class="toolbar">
       <h1>HSK Flashcard</h1>
-      <select id="levelFilter" aria-label="Filter level HSK">
-        <option value="all">Semua (HSK 1-4)</option>
+      <select id="levelFilter" aria-label="Filter HSK level">
+        <option value="all">All (HSK 1-4)</option>
         <option value="1">HSK 1</option>
         <option value="2">HSK 2</option>
         <option value="3">HSK 3</option>
         <option value="4">HSK 4</option>
       </select>
-      <button id="shuffleBtn" type="button">Acak</button>
+      <button id="shuffleBtn" type="button">Shuffle</button>
     </header>
 
     <section class="stage">
-      <button id="cardBtn" class="card" type="button" aria-live="polite">
-        <span id="cardMeta" class="meta"></span>
-        <strong id="cardFront" class="hanzi"></strong>
-        <span id="cardBack" class="back" hidden></span>
+      <!-- Render both faces inside one button so 3D rotation stays accessible and keyboard-friendly. -->
+      <button id="cardBtn" class="card-scene" type="button" aria-live="polite" aria-pressed="false">
+        <span class="card-face card-front">
+          <span id="cardMetaFront" class="meta"></span>
+          <strong id="cardHanziFront" class="hanzi"></strong>
+          <span class="hint">Click card to flip</span>
+        </span>
+        <span class="card-face card-back">
+          <span id="cardMetaBack" class="back-label"></span>
+          <strong id="cardHanziBack" class="hanzi-sm"></strong>
+          <span id="cardPinyinBack" class="pinyin"></span>
+          <span id="cardMeaningBack" class="meaning"></span>
+        </span>
       </button>
     </section>
 
     <footer class="actions">
-      <button id="prevBtn" type="button">Sebelumnya</button>
-      <button id="masterBtn" type="button">Tandai Hafal</button>
-      <button id="nextBtn" type="button">Berikutnya</button>
+      <button id="prevBtn" type="button">Previous</button>
+      <button id="masterBtn" type="button">Mark Mastered</button>
+      <button id="nextBtn" type="button">Next</button>
       <span id="progressText" class="progress"></span>
     </footer>
   </main>
