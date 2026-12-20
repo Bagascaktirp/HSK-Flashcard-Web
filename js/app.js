@@ -26,9 +26,12 @@ let showBack = false;
 const levelFilter = document.getElementById("levelFilter");
 const shuffleBtn = document.getElementById("shuffleBtn");
 const cardBtn = document.getElementById("cardBtn");
-const cardMeta = document.getElementById("cardMeta");
-const cardFront = document.getElementById("cardFront");
-const cardBack = document.getElementById("cardBack");
+const cardMetaFront = document.getElementById("cardMetaFront");
+const cardHanziFront = document.getElementById("cardHanziFront");
+const cardMetaBack = document.getElementById("cardMetaBack");
+const cardHanziBack = document.getElementById("cardHanziBack");
+const cardPinyinBack = document.getElementById("cardPinyinBack");
+const cardMeaningBack = document.getElementById("cardMeaningBack");
 const prevBtn = document.getElementById("prevBtn");
 const masterBtn = document.getElementById("masterBtn");
 const nextBtn = document.getElementById("nextBtn");
@@ -36,22 +39,35 @@ const progressText = document.getElementById("progressText");
 
 function render() {
   if (deck.length === 0) {
-    cardMeta.textContent = "Kosong";
-    cardFront.textContent = "Tidak ada kartu";
-    cardBack.hidden = true;
+    cardMetaFront.textContent = "Empty";
+    cardHanziFront.textContent = "No cards";
+    cardMetaBack.textContent = "";
+    cardHanziBack.textContent = "";
+    cardPinyinBack.textContent = "";
+    cardMeaningBack.textContent = "";
+    cardBtn.classList.remove("is-flipped", "is-mastered");
     progressText.textContent = "0 / 0";
     return;
   }
 
   const item = deck[index];
   const isMastered = mastered.has(item.id);
+  const tag = `HSK ${item.level}${isMastered ? " · Mastered" : ""}`;
 
-  cardMeta.textContent = `HSK ${item.level}${isMastered ? " · Hafal" : ""}`;
-  cardFront.textContent = item.hanzi;
-  cardBack.textContent = `${item.pinyin} — ${item.meaning}`;
-  cardBack.hidden = !showBack;
-  masterBtn.textContent = isMastered ? "Batal Hafal" : "Tandai Hafal";
-  progressText.textContent = `${index + 1} / ${deck.length} (Hafal: ${mastered.size})`;
+  cardMetaFront.textContent = tag;
+  cardHanziFront.textContent = item.hanzi;
+
+  cardMetaBack.textContent = tag;
+  cardHanziBack.textContent = item.hanzi;
+  cardPinyinBack.textContent = item.pinyin;
+  cardMeaningBack.textContent = item.meaning;
+
+  // Drive flip and mastered visuals via classes so CSS 3D transitions stay smooth without hiding faces.
+  cardBtn.classList.toggle("is-flipped", showBack);
+  cardBtn.classList.toggle("is-mastered", isMastered);
+  cardBtn.setAttribute("aria-pressed", String(showBack));
+  masterBtn.textContent = isMastered ? "Unmark Mastered" : "Mark Mastered";
+  progressText.textContent = `${index + 1} / ${deck.length} (Mastered: ${mastered.size})`;
 }
 
 levelFilter.addEventListener("change", () => {
