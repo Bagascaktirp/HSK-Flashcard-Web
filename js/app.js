@@ -39,7 +39,44 @@ function initApp() {
   const nextBtn = document.getElementById("nextBtn");
   const progressText = document.getElementById("progressText");
 
+  const offlineModal = document.getElementById("offlineModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  function openOfflineNotice() {
+    if (!offlineModal) return;
+    offlineModal.classList.remove("is-hidden");
+    if (closeModalBtn) closeModalBtn.focus();
+  }
+
+  function closeOfflineNotice() {
+    if (!offlineModal) return;
+    offlineModal.classList.add("is-hidden");
+  }
+
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeOfflineNotice();
+    });
+  }
+
+  if (offlineModal) {
+    offlineModal.addEventListener("click", (event) => {
+      if (event.target === offlineModal) {
+        closeOfflineNotice();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && offlineModal && !offlineModal.classList.contains("is-hidden")) {
+      closeOfflineNotice();
+    }
+  });
+
   if (!cardBtn || !prevBtn || !nextBtn || !shuffleBtn || !masterBtn || !levelFilter) {
+    openOfflineNotice();
     return;
   }
 
@@ -142,6 +179,8 @@ function initApp() {
   });
 
   render();
+  // Open on every visit so users are reminded that localStorage is device-specific and erasable.
+  openOfflineNotice();
 }
 
 if (document.readyState === "loading") {
